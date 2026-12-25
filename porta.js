@@ -53,6 +53,7 @@
   function apagarPasse() { try { w.localStorage.removeItem(CHAVE); } catch (e) {} }
 
   var lembrar = lerPasse() !== null;
+  var pedirAoCarregar = true;   /* crítica site r1 A3: depois de «Sair», a janela de contas não abre sozinha */
   raiz.setAttribute('data-porta', passeValido() ? 'aberta' : 'fechada');
 
   /* ---------- o crachá (JWT): só para saber se ainda vale num «Tentar de novo»; quem confere a assinatura é o servidor ---------- */
@@ -80,7 +81,8 @@
     renovar: { aviso: 'Vamos pedir a conta de novo.', acao: '', caixa: true },
     fora: { aviso: 'Esta conta não entra no Portal.', acao: 'Usar outra conta', caixa: false },
     falhou: { aviso: 'Não deu para conferir.', acao: 'Tentar de novo', caixa: false },
-    google: { aviso: 'O Google não respondeu agora.', acao: 'Tentar de novo', caixa: false }
+    google: { aviso: 'O Google não respondeu agora.', acao: 'Tentar de novo', caixa: false },
+    servidor: { aviso: 'Não deu para conferir a conta agora.', acao: 'Tentar de novo', caixa: false }
   };
   function mostrar(nome) {
     var t = TELAS[nome] || TELAS.inicio;
@@ -112,7 +114,7 @@
       } catch (e) { gis = 'erro'; mostrar('google'); return; }
       if (estado === 'google') mostrar('inicio');   /* o script chegou depois do prazo: o botão do Google ainda entra */
       pintar();
-      if (raiz.getAttribute('data-porta') === 'fechada' && estado === 'inicio') pedir();
+      if (pedirAoCarregar && raiz.getAttribute('data-porta') === 'fechada' && estado === 'inicio') pedir();
     };
     s.onerror = function () { try { w.clearTimeout(prazo); } catch (e) {} falhou(); };
     prazo = w.setTimeout(falhou, PRAZO_GSI_MS);
@@ -178,7 +180,7 @@
       if (!renovou) { renovou = true; mostrar('renovar'); pedir(); } else { renovou = false; mostrar('falhou'); }
       return;
     }
-    mostrar('google');   /* passageiro: o crachá fica na memória para o «Tentar de novo» */
+    mostrar('servidor');   /* passageiro do servidor (ou sem rede no pedido): o crachá fica na memória para o «Tentar de novo» */
   }
 
   /* ---------- abrir, sair, tentar de novo ---------- */
@@ -188,6 +190,7 @@
     try { w.scrollTo(0, 0); } catch (e) {}
   }
   function montar(pedirJa) {
+    pedirAoCarregar = !!pedirJa;
     if (!el.aviso) return;
     montado = true;
     mostrar('inicio');
