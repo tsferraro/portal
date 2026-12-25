@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Portal Pessoal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F0BE35" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C2926" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Portal Pessoal: a página de onde se abrem os apps da casa, do dinheiro, da moradia e das viagens da família.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portal">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Portal Pessoal">
+<meta property="og:title" content="Portal Pessoal">
+<meta property="og:description" content="Os apps da casa, do dinheiro, da moradia e das viagens, num lugar só.">
+<meta property="og:url" content="https://tsferraro.github.io/portal/">
+<meta property="og:image" content="https://tsferraro.github.io/portal/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A marca do Portal Pessoal, uma porta em arco, sobre fundo mostarda.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portal Pessoal">
+<meta name="twitter:description" content="Os apps da casa, do dinheiro, da moradia e das viagens, num lugar só.">
+<meta name="twitter:image" content="https://tsferraro.github.io/portal/previa.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="marca.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="config.js"></script>
+<script src="porta.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&amp;family=Shantell+Sans:wght@700;800&amp;display=swap">
+<style>
+/* ============ Portal Pessoal · caminho A · «Caderno de viagem / casa vivida» ============
+   GERADO por site/gerar.py a partir de site/modelo.html + INVENTARIO-apps.md. Não editar site/index.html à mão.
+   Formato: barra · cartaz (palavra em contorno + disco) · fala · botão · sumário · grupos de tiles.
+   Pele própria: mostarda de Dijon, tinta de caneta, papel de caderno, framboesa, persiana, céu. De noite, quadro-negro e giz. */
+:root {
+  --papel: #FBF7EE;      /* papel de caderno: fundo das páginas */
+  --folha: #FFFFFF;      /* etiqueta dos tiles */
+  --tinta: #1E2A5E;      /* tinta de caneta: texto e traço */
+  --tinta-2: #4B5482;    /* tinta aguada: texto de apoio */
+  --mostarda: #F0BE35;   /* mostarda de Dijon: o campo do cartaz */
+  --framboesa: #C22F4E;  /* framboesa: sublinhado, selo, foco */
+  --persiana: #86A892;   /* verde-persiana */
+  --ceu: #A7CCE3;        /* céu de zinco */
+  --campo: var(--mostarda);
+  --campo-tx: #1E2A5E;
+  --palavra: #1E2A5E;
+  --botao: #1E2A5E;
+  --botao-tx: #FBF7EE;
+  --linha: #1E2A5E;
+  --arte-papel: #FFFDF7;
+  --ch-m: #F0BE35; --ch-f: #E8667F; --ch-v: #86A892; --ch-c: #A7CCE3;   /* chapados dos desenhos */
+  --lav-m: #F9E6A8; --lav-r: #F6D3D6; --lav-c: #D5E7F2; --lav-v: #D8E6D6; /* aguadas de fundo das vinhetas */
+  --disco: #FFF8E3;
+  --pauta: rgba(30, 42, 94, .07);
+  --sombra: 0 2px 0 rgba(30, 42, 94, .14);
+  --titulo: "Shantell Sans", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --texto: Karla, "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --papel: #1C2926; --folha: #263531; --tinta: #F3EFE4; --tinta-2: #C5CCC3;
+    --mostarda: #F0C24A; --framboesa: #F58CA3; --persiana: #8DB39A; --ceu: #9DC7E2;
+    --campo: #2B3F39; --campo-tx: #F3EFE4; --palavra: #F0C24A; --botao: #F0C24A; --botao-tx: #1C2926;
+    --linha: #F3EFE4; --arte-papel: #42574F;
+    --ch-m: #E3B43C; --ch-f: #D9647D; --ch-v: #6F9A80; --ch-c: #6FA3C4;
+    --lav-m: #4A4226; --lav-r: #4E2F3A; --lav-c: #2A4252; --lav-v: #2F4B3E;
+    --disco: #33483F; --pauta: rgba(243, 239, 228, .05); --sombra: 0 2px 0 rgba(0, 0, 0, .28);
+  }
+}
+:root[data-theme=dark] {
+  --papel: #1C2926; --folha: #263531; --tinta: #F3EFE4; --tinta-2: #C5CCC3;
+  --mostarda: #F0C24A; --framboesa: #F58CA3; --persiana: #8DB39A; --ceu: #9DC7E2;
+  --campo: #2B3F39; --campo-tx: #F3EFE4; --palavra: #F0C24A; --botao: #F0C24A; --botao-tx: #1C2926;
+  --linha: #F3EFE4; --arte-papel: #42574F;
+  --ch-m: #E3B43C; --ch-f: #D9647D; --ch-v: #6F9A80; --ch-c: #6FA3C4;
+  --lav-m: #4A4226; --lav-r: #4E2F3A; --lav-c: #2A4252; --lav-v: #2F4B3E;
+  --disco: #33483F; --pauta: rgba(243, 239, 228, .05); --sombra: 0 2px 0 rgba(0, 0, 0, .28);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 68px; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 16px/1.45 var(--texto); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--framboesa); outline-offset: 3px; border-radius: 6px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: absolute; left: 12px; top: -60px; z-index: 30; background: var(--botao); color: var(--botao-tx); padding: 14px 16px; border-radius: 10px; font-weight: 700; }
+.pular:focus { top: 8px; }
+
+/* ---------- desenhos: traço de caneta + chapado fora de registro ---------- */
+.des { display: block; width: 100%; height: 100%; }
+.des .l { fill: none; stroke: var(--linha); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.des .t { stroke-width: 1.5; }
+.des .g { stroke-width: 4; }
+.des .r { stroke: var(--framboesa); }
+.des .tr { stroke-dasharray: 2 5; }
+.des .fm { fill: var(--ch-m); } .des .ff { fill: var(--ch-f); } .des .fv { fill: var(--ch-v); }
+.des .fc { fill: var(--ch-c); } .des .fp { fill: var(--arte-papel); }
+.des text { font: 800 20px var(--titulo); fill: var(--linha); text-anchor: middle; }
+.des.v-pc { display: none; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- barra ---------- */
+.barra { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 12px 6px 16px; background: var(--papel); border-bottom: 1.5px solid var(--tinta); }
+.marca { display: grid; place-items: center; width: 44px; height: 48px; flex: none; }
+.marca svg { width: 36px; height: 36px; }
+.pilula { background: var(--botao); color: var(--botao-tx); font: 700 16px/1 var(--titulo); padding: 11px 16px; border-radius: 999px; }
+.tema { margin-left: auto; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--tinta); cursor: pointer; }
+.tema .ic { width: 24px; height: 24px; }
+
+/* ---------- cartaz ---------- */
+.cartaz { position: relative; overflow: hidden; background: var(--campo); color: var(--campo-tx); }
+.cartaz-in { position: relative; padding: 18px 20px 20px; }
+.palavra { margin: 0; font: 800 100px/.84 var(--titulo); letter-spacing: -.01em; color: var(--campo); -webkit-text-stroke: 5px var(--palavra); paint-order: stroke fill; user-select: none; }
+.palavra span { display: block; }
+.disco { position: absolute; right: -80px; top: 26px; width: 238px; height: 238px; border-radius: 50%; background: var(--disco); overflow: hidden; box-shadow: 0 0 0 7px var(--campo), 0 0 0 9.5px var(--palavra); }
+.fala { position: relative; margin-top: 16px; }
+.fala h1 { margin: 0; font: 700 27px/1.12 var(--titulo); letter-spacing: -.01em; text-wrap: balance; }
+.fala p { margin: 6px 0 0; font-size: 17px; font-weight: 500; }
+.botao { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; min-height: 64px; padding: 10px 18px 10px 20px; border-radius: 14px; background: var(--botao); color: var(--botao-tx); text-decoration: none; }
+.botao b { display: block; font: 700 18px/1.2 var(--titulo); }
+.botao small { display: block; font-size: 14px; opacity: .92; }
+.botao .ic { width: 24px; height: 24px; }
+.sumario { margin-top: 20px; padding-top: 10px; border-top: 2px solid var(--campo-tx); }
+.sumario p { margin: 0 0 2px; font: 700 15px/1.3 var(--titulo); }
+.sumario ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.sumario a { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; font-size: 15px; line-height: 1.2; text-decoration: none; }
+.sumario a i, .cap-t .num { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1.5px solid currentColor; border-radius: 50% 46% 52% 48%; font: 700 14px/1 var(--titulo); }
+.sumario a span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+
+/* ---------- páginas: capítulos e tiles ---------- */
+.paginas { display: grid; gap: 30px; padding: 22px 16px 34px; background: linear-gradient(to bottom, transparent 31px, var(--pauta) 31px) 0 6px / 100% 32px; }
+.cap-t { display: flex; align-items: center; gap: 10px; margin: 0 4px 12px; }
+.cap-t .num { width: 32px; height: 32px; font-size: 16px; background: var(--papel); }
+.cap-t h2 { margin: 0; font: 700 22px/1.15 var(--titulo); text-decoration: underline wavy var(--framboesa); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.cap-t .qt { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--tinta-2); background: var(--papel); white-space: nowrap; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.tile { position: relative; display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: var(--tinta); -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+.tile.largo { grid-column: 1 / -1; }
+.tile:active { transform: scale(.985); }
+.arte { display: block; box-sizing: content-box; padding-bottom: 14px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 20px 16px 6px 6px / 16px 20px 6px 6px; }
+.tile.largo .arte { aspect-ratio: 340 / 125; }
+.lav-m .arte { background: var(--lav-m); } .lav-r .arte { background: var(--lav-r); }
+.lav-c .arte { background: var(--lav-c); } .lav-v .arte { background: var(--lav-v); }
+.etq { position: relative; flex: 1; display: flex; flex-direction: column; gap: 4px; margin: -14px 4px 0; padding: 11px 10px 9px 12px; background: var(--folha); border: 1.5px solid var(--tinta); border-radius: 12px 14px 13px 15px; box-shadow: var(--sombra); transition: transform .16s ease; }
+.nome { font: 700 16px/1.2 var(--titulo); overflow-wrap: break-word; }
+.nb { white-space: nowrap; }
+.descr { font-size: 13.5px; line-height: 1.32; color: var(--tinta-2); }
+.pe { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; }
+/* «onde abre»: sempre 1 linha. O tipo (site · claude.ai · planilha) é o ícone; o texto é só quem entra.
+   A frase inteira («abre no claude.ai, só você») vai no title e no texto para leitor de tela (gerar.py). */
+.onde { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; line-height: 1.25; font-weight: 500; color: var(--tinta); }
+.onde .ic { width: 16px; height: 16px; color: var(--tinta-2); }
+.seta { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--botao); color: var(--botao-tx); transition: transform .16s ease; }
+.selo { position: absolute; left: 8px; top: 8px; z-index: 1; padding: 3px 9px 4px; background: var(--folha); border: 1.5px solid var(--framboesa); color: var(--framboesa); border-radius: 999px; font: 700 13px/1.2 var(--titulo); transform: rotate(-3deg); }
+@media (hover: hover) {
+  .tile:hover .etq { transform: translateY(-3px); }
+  .tile:hover .seta { transform: translateX(3px); }
+  .botao:hover .ic { transform: translateX(3px); }
+  .botao .ic { transition: transform .16s ease; }
+}
+
+/* rodapé: 1 linha até 320 px (quantos apps · data da lista · Início · Sair) */
+.rodape { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 16px; padding: 10px 20px 22px; border-top: 1.5px solid var(--tinta); font-size: 14px; color: var(--tinta-2); white-space: nowrap; }
+.rodape > span { margin-right: auto; min-width: 0; overflow: hidden; }
+.rodape a, .rodape button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--tinta); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---------- o Porteiro: só ele aparece enquanto não há passe no aparelho (porta.js põe data-porta no <html>) ---------- */
+[hidden] { display: none !important; }
+.porteiro { display: none; }
+html[data-porta=fechada] .porteiro { display: grid; }
+html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: none; }
+.porteiro { place-items: center; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 28px 20px 36px; background: var(--campo); color: var(--campo-tx); }
+.porteiro-in { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 420px; text-align: center; }
+.porta-disco { display: grid; place-items: center; width: 128px; height: 128px; border-radius: 50%; background: var(--disco); box-shadow: 0 0 0 6px var(--campo), 0 0 0 8.5px var(--palavra); }
+.porta-disco svg { width: 84px; height: 84px; }
+.porteiro h1 { margin: 10px 0 0; font: 800 40px/1.05 var(--titulo); letter-spacing: -.01em; }
+.porta-frase { margin: 0; max-width: 30ch; font-size: 17px; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.porta-caixa { display: grid; place-items: center; width: 100%; max-width: 320px; min-height: 48px; margin-top: 8px; }
+.porta-google { display: grid; place-items: center; min-height: 48px; }
+.porta-nosso, .porta-acao { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer; }
+.porta-nosso { min-width: 240px; background: #131314; color: #FFFFFF; font: 500 16px/1.2 var(--texto); }
+.porta-acao { background: var(--botao); color: var(--botao-tx); font: 700 17px/1.2 var(--titulo); }
+.porta-aviso { margin: 0; min-height: 24px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+
+/* ---------- celular: mesma forma, mais justa (meta ≤ ~2 900 px a 375; a frase «para quê» sai inteira, até 3 linhas) ---------- */
+@media (max-width: 719px) {
+  .cartaz-in { padding: 14px 18px 16px; }
+  .palavra { font-size: 82px; -webkit-text-stroke-width: 4.5px; }
+  .disco { width: 200px; height: 200px; right: -70px; top: 18px; }
+  .fala { margin-top: 12px; }
+  .fala h1 { font-size: 25px; }
+  .fala p { margin-top: 4px; font-size: 16px; }
+  .botao { margin-top: 12px; min-height: 58px; padding: 8px 16px 8px 18px; }
+  .sumario { margin-top: 14px; padding-top: 6px; }
+  .paginas { gap: 18px; padding: 14px 14px 22px; }
+  .cap-t { margin-bottom: 8px; }
+  .cap-t h2 { font-size: 21px; }
+  .tiles { gap: 12px 10px; }
+  .arte { aspect-ratio: 2 / 1; padding-bottom: 12px; }
+  .tile.largo .arte { aspect-ratio: 340 / 104; }
+  .etq { gap: 3px; margin: -12px 3px 0; padding: 9px 8px 8px 10px; }
+  .nome { font-size: 15.5px; line-height: 1.18; }
+  .descr { font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .pe { padding-top: 4px; align-items: center; }
+  .seta { width: 32px; height: 32px; }
+  /* tile estreito: «onde abre» numa linha só, ícone menor e mais justo */
+  .tile:not(.largo) .etq { padding-right: 6px; padding-left: 9px; }
+  .tile:not(.largo) .pe { gap: 4px; }
+  .tile:not(.largo) .seta { width: 26px; height: 26px; }
+  .tile:not(.largo) .onde { gap: 4px; }
+  .tile:not(.largo) .onde .ic { width: 14px; height: 14px; }
+  .seta .ic { width: 16px; height: 16px; }
+  .selo { left: 6px; top: 6px; }
+  .rodape { gap: 0 12px; padding: 4px 18px 14px; font-size: 13px; }
+  .porteiro { padding: 24px 18px 30px; }
+  .porteiro h1 { font-size: 36px; }
+}
+/* abaixo de 340 px (iPhone SE de 1ª geração) a frase «para quê» pode ir a 4 linhas, para não cortar */
+@media (max-width: 339.98px) {
+  .descr { -webkit-line-clamp: 4; line-clamp: 4; }
+}
+
+/* ---------- tablet e computador ---------- */
+@media (min-width: 720px) {
+  .barra { padding: 6px 28px; }
+  .cartaz-in { padding: 28px 32px 26px; }
+  .palavra { font-size: 150px; -webkit-text-stroke-width: 6px; }
+  .disco { width: 380px; height: 380px; right: -90px; top: 34px; }
+  .fala { max-width: 430px; margin-top: 24px; }
+  .fala h1 { font-size: 34px; }
+  .sumario { max-width: 520px; }
+  .paginas { padding: 30px 32px 44px; }
+  .paginas > .cap { width: 100%; max-width: 640px; margin: 0 auto; }
+  .rodape { padding: 12px 32px 24px; }
+}
+/* computador: 5 tiles por linha numa grade de 10 colunas (2 por tile); os capítulos entram em ordem,
+   1-2 · 3-4 · 5-6, e a sobra de uma linha se reparte entre os capítulos dela (gerar.py põe --span e --n) */
+@media (min-width: 960px) {
+  .paginas { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 34px 20px; max-width: 1244px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .paginas > .cap { grid-column: span var(--span, 10); max-width: none; margin: 0; }
+  .tiles { gap: 20px; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
+  .tile.largo { grid-column: auto; }
+  .tile.largo .arte { aspect-ratio: 16 / 10; }
+  .cap-larga .tile .arte { aspect-ratio: 340 / 125; }
+  .des.v-cel { display: none; }
+  .des.v-pc { display: block; }
+  .pe, .onde { gap: 4px; }   /* «com Google» cabe em 1 linha a 960 px (M7: faltava 1 px) */
+}
+@media (min-width: 1100px) {
+  .paginas { padding-left: 32px; padding-right: 32px; }
+  .cartaz-in { display: grid; grid-template-columns: auto minmax(300px, 380px) 1fr; column-gap: 52px; align-items: center; max-width: 1244px; min-height: 600px; margin: 0 auto; padding: 34px 32px 26px; }
+  .palavra { grid-row: 1; font-size: clamp(170px, 16.5vw, 216px); -webkit-text-stroke-width: 8px; }
+  .fala { grid-row: 1; grid-column: 2; margin-top: 0; }
+  .fala h1 { font-size: 40px; }
+  .fala p { font-size: 19px; }
+  .disco { width: min(520px, 42vw); height: min(520px, 42vw); right: -170px; top: 50%; transform: translateY(-60%); box-shadow: 0 0 0 10px var(--campo), 0 0 0 13px var(--palavra); }
+  .sumario { grid-row: 2; grid-column: 1 / -1; max-width: none; margin-top: 26px; display: flex; align-items: baseline; gap: 8px 22px; flex-wrap: wrap; }
+  .sumario p { margin: 0; }
+  .sumario ol { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .nome { font-size: 18px; }
+  .descr { font-size: 14.5px; }
+  .onde { font-size: 14px; }
+  .etq { margin: -16px 8px 0; padding: 13px 12px 11px 14px; }
+  .arte { padding-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#capitulos">Pular para os apps</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></symbol>
+  <symbol id="i-pagina" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-planilha" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+  <symbol id="i-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="barra">
+  <a class="marca" href="#topo" aria-label="Portal Pessoal: voltar ao início">
+    <svg class="marca-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect class="fundo" width="64" height="64" rx="15" fill="#F0BE35"/>
+  <g class="desenho">
+    <path d="M22 50V30a12 12 0 0 1 24 0v20z" fill="#A7CCE3"/>
+    <path d="M27 28.500a5 5 0 0 1 10 0z" fill="#FBF7EE"/>
+    <path d="M20 50V28a12 12 0 0 1 24 0v22M12 50h40" fill="none" stroke="#1E2A5E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M27 28.500a5 5 0 0 1 10 0z" fill="none" stroke="#1E2A5E" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="38.500" cy="40" r="3.200" fill="#C22F4E"/>
+  </g>
+</svg>
+  </a>
+  <span class="pilula">Portal Pessoal</span>
+  <button class="tema" id="tema" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-tema"/></svg><span class="so-leitor">Tema escuro</span></button>
+</header>
+
+<section class="porteiro" id="porteiro" aria-labelledby="porta-titulo">
+  <div class="porteiro-in">
+    <div class="porta-disco" aria-hidden="true"><svg class="marca-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect class="fundo" width="64" height="64" rx="15" fill="#F0BE35"/>
+  <g class="desenho">
+    <path d="M22 50V30a12 12 0 0 1 24 0v20z" fill="#A7CCE3"/>
+    <path d="M27 28.500a5 5 0 0 1 10 0z" fill="#FBF7EE"/>
+    <path d="M20 50V28a12 12 0 0 1 24 0v22M12 50h40" fill="none" stroke="#1E2A5E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M27 28.500a5 5 0 0 1 10 0z" fill="none" stroke="#1E2A5E" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="38.500" cy="40" r="3.200" fill="#C22F4E"/>
+  </g>
+</svg></div>
+    <h1 id="porta-titulo">Portal Pessoal</h1>
+    <p class="porta-frase">Entre com a sua conta Google. Só a família entra.</p>
+    <div class="porta-caixa" id="porta-caixa">
+      <div class="porta-google" id="porta-google" hidden></div>
+      <button class="porta-nosso" id="porta-nosso" type="button">Entrar com o Google</button>
+    </div>
+    <p class="porta-aviso" id="porta-aviso" role="status" aria-live="polite"></p>
+    <button class="porta-acao" id="porta-acao" type="button" hidden></button>
+  </div>
+</section>
+
+<div class="portal" id="portal">
+<section class="cartaz" id="topo" aria-label="Abertura">
+  <div class="cartaz-in">
+    <p class="palavra" aria-hidden="true"><span>EM</span><span>CA</span><span>SA</span></p>
+
+    <div class="disco" aria-hidden="true">
+      <svg class="des" viewBox="20 -10 340 340">
+        <g transform="translate(4 4)">
+          <rect class="fv" x="-20" y="232" width="420" height="110" opacity=".45"/>
+          <rect class="fc" x="92" y="38" width="116" height="140"/>
+          <circle class="fm" cx="178" cy="68" r="14"/>
+          <path class="ff" d="M92 152l14-10h18v-14h10v14h20l16-12 14 12h10v-10h8v10h6v28H92z"/>
+          <rect class="fv" x="58" y="38" width="34" height="140"/>
+          <rect class="fv" x="208" y="38" width="34" height="140"/>
+          <rect class="fp" x="84" y="178" width="132" height="9"/>
+          <path class="ff" d="M106 162h20l-2 16h-16z"/>
+          <path class="fv" d="M116 162c-11-4-14-14-12-22 9 2 13 10 12 22zM116 162c7-7 14-15 12-24-8 3-13 11-12 24z"/>
+          <rect class="fm" x="52" y="210" width="128" height="10" rx="3"/>
+          <rect class="fp" x="72" y="192" width="20" height="18" rx="4"/>
+          <path class="fp" d="M108 208q15-10 30-2 15-8 30 2v-10q-15-10-30-2-15-8-30 2z"/>
+          <rect class="ff" x="190" y="218" width="50" height="42" rx="7"/>
+          <circle class="fm" cx="215" cy="240" r="7"/>
+        </g>
+        <rect class="l" x="92" y="38" width="116" height="140"/>
+        <path class="l t" d="M150 38v140M92 100h116"/>
+        <circle class="l t" cx="178" cy="68" r="14"/>
+        <path class="l t" d="M92 152l14-10h18v-14h10v14h20l16-12 14 12h10v-10h8v10h6"/>
+        <rect class="l" x="58" y="38" width="34" height="140"/>
+        <rect class="l" x="208" y="38" width="34" height="140"/>
+        <path class="l t" d="M65 54h20M65 68h20M65 82h20M65 96h20M65 110h20M65 124h20M65 138h20M65 152h20M65 166h20M215 54h20M215 68h20M215 82h20M215 96h20M215 110h20M215 124h20M215 138h20M215 152h20M215 166h20"/>
+        <rect class="l" x="84" y="178" width="132" height="9"/>
+        <path class="l" d="M106 162h20l-2 16h-16z"/>
+        <path class="l t" d="M116 162c-11-4-14-14-12-22 9 2 13 10 12 22zM116 162c7-7 14-15 12-24-8 3-13 11-12 24z"/>
+        <path class="l" d="M-20 232h72M180 232h10M240 232h140"/>
+        <rect class="l" x="52" y="210" width="128" height="10" rx="3"/>
+        <path class="l" d="M64 220v64M168 220v64"/>
+        <rect class="l" x="72" y="192" width="20" height="18" rx="4"/>
+        <path class="l t" d="M92 196h3a4.500 4.500 0 0 1 0 9h-3M78 184c-3-4 3-6 0-10M86 184c-3-4 3-6 0-10"/>
+        <path class="l" d="M108 208q15-10 30-2 15-8 30 2v-10q-15-10-30-2-15-8-30 2zM138 196v10"/>
+        <rect class="l" x="190" y="218" width="50" height="42" rx="7"/>
+        <path class="l" d="M204 218v-7a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v7"/>
+        <path class="l t" d="M200 218v42M230 218v42"/>
+        <circle class="l t" cx="215" cy="240" r="7"/>
+      </svg>
+    </div>
+
+    <div class="fala">
+      <h1>Tudo da casa, na palma da mão.</h1>
+      <p>12 apps da família, em 6 capítulos.</p>
+      <a class="botao" href="#capitulos">
+        <span><b>Ver todos os apps</b><small>de Casa e dinheiro a Acompanhar</small></span>
+        <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg>
+      </a>
+    </div>
+
+
+    <nav class="sumario" aria-label="Capítulos do caderno">
+      <p>O caderno em seis capítulos</p>
+      <ol>
+        <li><a href="#casa"><i aria-hidden="true">1</i><span>Casa e dinheiro</span></a></li>
+        <li><a href="#investimentos"><i aria-hidden="true">2</i><span>Investimentos</span></a></li>
+        <li><a href="#fiscal"><i aria-hidden="true">3</i><span>Fiscal França</span></a></li>
+        <li><a href="#moradia"><i aria-hidden="true">4</i><span>Moradia</span></a></li>
+        <li><a href="#viagens"><i aria-hidden="true">5</i><span>Viagens</span></a></li>
+        <li><a href="#acompanhar"><i aria-hidden="true">6</i><span>Acompanhar</span></a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<main class="paginas" id="capitulos">
+  <section class="cap cap-3" id="casa" style="--span:6;--n:3" aria-labelledby="t-casa">
+    <div class="cap-t"><span class="num" aria-hidden="true">1</span><h2 id="t-casa">Casa e dinheiro</h2><span class="qt">3 apps</span></div>
+    <div class="tiles">
+
+      <a class="tile largo lav-v" href="https://tsferraro.github.io/economia-domestica/">
+        <span class="arte"><svg class="des v-cel" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="fp" d="M92 20h46v80l-7.700-6-7.700 6-7.700-6-7.700 6-7.700-6-7.500 6z"/>
+            <rect class="fc" x="158" y="44" width="54" height="62" rx="10"/>
+            <ellipse class="fm" cx="185" cy="95" rx="20" ry="6"/><ellipse class="fm" cx="185" cy="85" rx="20" ry="6"/><ellipse class="fm" cx="185" cy="75" rx="20" ry="6"/>
+            <rect class="ff" x="162" y="33" width="46" height="11" rx="3"/>
+            <path class="fm" d="M229 91c0-3 7.600-5.500 17-5.500s17 2.500 17 5.500v9c0 3-7.600 5.500-17 5.500s-17-2.500-17-5.500z"/>
+            <path class="fm" d="M36 98l4-14 24-44 9 5-24 44z"/>
+            <rect class="fp" x="286" y="48" width="34" height="54" rx="5"/>
+          </g>
+          <path class="l" d="M92 20h46v80l-7.700-6-7.700 6-7.700-6-7.700 6-7.700-6-7.500 6z"/>
+          <path class="l t" d="M100 34h30M100 44h22M100 54h30M100 64h18"/><path class="l" d="M100 80h30"/>
+          <rect class="l" x="158" y="44" width="54" height="62" rx="10"/>
+          <rect class="l" x="162" y="33" width="46" height="11" rx="3"/>
+          <ellipse class="l t" cx="185" cy="95" rx="20" ry="6"/><ellipse class="l t" cx="185" cy="85" rx="20" ry="6"/><ellipse class="l t" cx="185" cy="75" rx="20" ry="6"/>
+          <ellipse class="l" cx="246" cy="91" rx="17" ry="5.500"/>
+          <path class="l" d="M229 91v9c0 3 7.600 5.500 17 5.500s17-2.500 17-5.500v-9"/><path class="l t" d="M229 95.500c0 3 7.600 5.500 17 5.500s17-2.500 17-5.500"/>
+          <path class="l" d="M36 98l4-14 24-44 9 5-24 44z"/><path class="l t" d="M40 84l9 5"/>
+          <rect class="l" x="286" y="48" width="34" height="54" rx="5"/><path class="l t" d="M292 56h22v10h-22zM294 76h4M301 76h4M308 76h4M294 85h4M301 85h4M308 85h4M294 94h4M301 94h4M308 94h4"/>
+        </svg><svg class="des v-pc" viewBox="84 4 190 119" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="fp" d="M92 20h46v80l-7.700-6-7.700 6-7.700-6-7.700 6-7.700-6-7.500 6z"/>
+            <rect class="fc" x="158" y="44" width="54" height="62" rx="10"/>
+            <ellipse class="fm" cx="185" cy="95" rx="20" ry="6"/><ellipse class="fm" cx="185" cy="85" rx="20" ry="6"/><ellipse class="fm" cx="185" cy="75" rx="20" ry="6"/>
+            <rect class="ff" x="162" y="33" width="46" height="11" rx="3"/>
+            <path class="fm" d="M229 91c0-3 7.600-5.500 17-5.500s17 2.500 17 5.500v9c0 3-7.600 5.500-17 5.500s-17-2.500-17-5.500z"/>
+            <path class="fm" d="M36 98l4-14 24-44 9 5-24 44z"/>
+            <rect class="fp" x="286" y="48" width="34" height="54" rx="5"/>
+          </g>
+          <path class="l" d="M92 20h46v80l-7.700-6-7.700 6-7.700-6-7.700 6-7.700-6-7.500 6z"/>
+          <path class="l t" d="M100 34h30M100 44h22M100 54h30M100 64h18"/><path class="l" d="M100 80h30"/>
+          <rect class="l" x="158" y="44" width="54" height="62" rx="10"/>
+          <rect class="l" x="162" y="33" width="46" height="11" rx="3"/>
+          <ellipse class="l t" cx="185" cy="95" rx="20" ry="6"/><ellipse class="l t" cx="185" cy="85" rx="20" ry="6"/><ellipse class="l t" cx="185" cy="75" rx="20" ry="6"/>
+          <ellipse class="l" cx="246" cy="91" rx="17" ry="5.500"/>
+          <path class="l" d="M229 91v9c0 3 7.600 5.500 17 5.500s17-2.500 17-5.500v-9"/><path class="l t" d="M229 95.500c0 3 7.600 5.500 17 5.500s17-2.500 17-5.500"/>
+          <path class="l" d="M36 98l4-14 24-44 9 5-24 44z"/><path class="l t" d="M40 84l9 5"/>
+          <rect class="l" x="286" y="48" width="34" height="54" rx="5"/><path class="l t" d="M292 56h22v10h-22zM294 76h4M301 76h4M308 76h4M294 85h4M301 85h4M308 85h4M294 94h4M301 94h4M308 94h4"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Economia Doméstica</strong>
+          <span class="descr">o mês da família: lançamentos, conciliação, fechamento</span>
+          <span class="so-leitor">abre num site, entra com a conta Google</span>
+          <span class="pe"><span class="onde" title="abre num site, entra com a conta Google" aria-hidden="true"><svg class="ic"><use href="#i-site"/></svg><span>com Google</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+      <a class="tile lav-c" href="https://tsferraro.github.io/cardapio/">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="ff" d="M62 62h76v26a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12z"/>
+            <path class="fm" d="M60 61q40-24 80 0z"/>
+            <rect class="fm" width="13" height="64" rx="6.500" transform="translate(180 34) rotate(22)"/>
+          </g>
+          <path class="l" d="M62 62h76v26a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12z"/>
+          <path class="l" d="M60 61q40-24 80 0zM62 70h-8v9h8M138 70h8v9h-8"/><circle class="l" cx="100" cy="45" r="3.500"/>
+          <path class="l t" d="M86 36c-5-6 5-9 0-15M100 32c-5-6 5-9 0-15M114 36c-5-6 5-9 0-15"/>
+          <g transform="translate(180 34) rotate(22)"><rect class="l" width="13" height="64" rx="6.500"/><path class="l t" d="M3 14l7 5M3 28l7 5M3 42l7 5"/></g>
+          <path class="l" d="M30 52v48M24 52v13a6 6 0 0 0 12 0V52M44 68v32"/><ellipse class="l" cx="44" cy="59" rx="5.500" ry="9"/>
+          <path class="l" d="M14 104h172"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Cardápio da família</strong>
+          <span class="descr">cardápio da semana, estoque e lista de compras</span>
+          <span class="so-leitor">abre num site, entra com a conta Google</span>
+          <span class="pe"><span class="onde" title="abre num site, entra com a conta Google" aria-hidden="true"><svg class="ic"><use href="#i-site"/></svg><span>com Google</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+      <a class="tile lav-r" href="https://claude.ai/artifact/QP7VMq1YkB2vLP8uL9EWdD">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="fm" d="M62 54V30a3 3 0 0 1 3-3h70a3 3 0 0 1 3 3v24z"/>
+            <rect class="fp" x="48" y="50" width="104" height="60" rx="6"/>
+            <circle class="ff" cx="100" cy="90" r="6"/>
+          </g>
+          <path class="l" d="M62 50V30a3 3 0 0 1 3-3h70a3 3 0 0 1 3 3v20"/><path class="l t" d="M72 36h40M72 43h54"/>
+          <rect class="l" x="48" y="50" width="104" height="60" rx="6"/><path class="l" d="M49 54l51 32 51-32"/>
+          <circle class="l t" cx="100" cy="90" r="6"/>
+          <path class="l r" d="M159 30a11 11 0 0 1 19-6M181 34a11 11 0 0 1-19 6"/><path class="l r" d="M179 16v8h-8M161 48v-8h8"/>
+          <path class="l t" d="M20 68h16M14 80h22M24 92h12"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Rotinas de <span class="nb">e-mail</span></strong>
+          <span class="descr">filtros e rotinas pessoais do Gmail</span>
+          <span class="so-leitor">abre no claude.ai, só você</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, só você" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só você</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cap cap-2" id="investimentos" style="--span:4;--n:2" aria-labelledby="t-investimentos">
+    <div class="cap-t"><span class="num" aria-hidden="true">2</span><h2 id="t-investimentos">Investimentos</h2><span class="qt">2 apps</span></div>
+    <div class="tiles">
+
+      <a class="tile lav-c" href="https://docs.google.com/spreadsheets/d/1r-dJrdwEkrizmPYFKcg2kLFr5JNqIGLk7is2BkLlpv4/edit">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="ff" d="M78 86h44l-6 26H84z"/><rect class="ff" x="74" y="78" width="52" height="9" rx="3"/>
+            <path class="fv" d="M100 62c-16 2-24-8-26-18 14-2 24 4 26 18zM100 52c14 2 24-6 28-18-14-2-26 4-28 18z"/>
+            <circle class="fm" cx="100" cy="26" r="12"/>
+            <ellipse class="fm" cx="42" cy="104" rx="15" ry="5"/><ellipse class="fm" cx="42" cy="96" rx="15" ry="5"/>
+          </g>
+          <path class="l" d="M78 87h44l-6 25H84z"/><rect class="l" x="74" y="78" width="52" height="9" rx="3"/>
+          <path class="l" d="M100 78V38"/>
+          <path class="l" d="M100 62c-16 2-24-8-26-18 14-2 24 4 26 18zM100 52c14 2 24-6 28-18-14-2-26 4-28 18z"/>
+          <circle class="l" cx="100" cy="26" r="12"/><path class="l t" d="M105 21a6.500 6.500 0 1 0 0 10M93 24h8M93 28h8"/>
+          <path class="l t" d="M138 62v44h46"/><path class="l r" d="M142 98l11-13 9 6 14-20"/><path class="l r" d="M168 70h9v9"/>
+          <ellipse class="l" cx="42" cy="96" rx="15" ry="5"/><path class="l" d="M27 96v8c0 2.800 6.700 5 15 5s15-2.200 15-5v-8"/>
+          <path class="l" d="M16 112h56M128 112h56"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Carteira de investimentos</strong>
+          <span class="descr">posição, proventos e rentabilidade da carteira</span>
+          <span class="so-leitor">abre na planilha Google, na sua conta pessoal</span>
+          <span class="pe"><span class="onde" title="abre na planilha Google, na sua conta pessoal" aria-hidden="true"><svg class="ic"><use href="#i-planilha"/></svg><span>sua conta</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+      <a class="tile lav-m" href="https://claude.ai/artifact/T21m8s2MA8VZbCFbQ1iSdC">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <rect class="fp" x="30" y="34" width="76" height="72" rx="6"/>
+            <path class="ff" d="M30 40a6 6 0 0 1 6-6h64a6 6 0 0 1 6 6v14H30z"/>
+            <rect class="ff" x="124" y="80" width="14" height="26"/><rect class="fc" x="144" y="62" width="14" height="44"/><rect class="fv" x="164" y="42" width="14" height="64"/>
+          </g>
+          <rect class="l" x="30" y="34" width="76" height="72" rx="6"/><path class="l" d="M30 54h76M50 27v13M86 27v13"/>
+          <text x="68" y="90">2026</text>
+          <rect class="l" x="124" y="80" width="14" height="26"/><rect class="l" x="144" y="62" width="14" height="44"/><rect class="l" x="164" y="42" width="14" height="64"/>
+          <path class="l" d="M118 106h68"/><path class="l t" d="M171 22v12M165 28h12"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Investimentos 2026</strong>
+          <span class="descr">avaliação dos investimentos do ano e reunião do banco</span>
+          <span class="so-leitor">abre no claude.ai, só você</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, só você" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só você</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cap cap-2" id="fiscal" style="--span:4;--n:2" aria-labelledby="t-fiscal">
+    <div class="cap-t"><span class="num" aria-hidden="true">3</span><h2 id="t-fiscal">Fiscal França</h2><span class="qt">2 apps</span></div>
+    <div class="tiles">
+
+      <a class="tile lav-v" href="https://claude.ai/artifact/VgFtNd3K4ZodAbNexo3usP">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <rect class="fp" x="56" y="16" width="72" height="96" rx="4"/>
+            <rect class="fc" x="64" y="24" width="8" height="11"/><rect class="ff" x="80" y="24" width="8" height="11"/>
+            <path class="fm" d="M150 84h22l6 26h-34z"/>
+            <path class="fc" d="M14 104V84l14-12 14 12v20z"/>
+          </g>
+          <rect class="l" x="56" y="16" width="72" height="96" rx="4"/>
+          <rect class="l t" x="64" y="24" width="24" height="11"/><path class="l t" d="M72 24v11M80 24v11M96 27h24M96 33h16"/>
+          <path class="l t" d="M64 48h56M64 58h56M64 68h38"/>
+          <rect class="l t" x="64" y="79" width="9" height="9"/><path class="l" d="M65.500 83l3 3.500 6-8"/><path class="l t" d="M80 84h22"/>
+          <rect class="l t" x="64" y="95" width="9" height="9"/><path class="l t" d="M80 100h16"/>
+          <g transform="rotate(-12 128 84)"><circle class="l r" cx="128" cy="84" r="17"/><circle class="l r t" cx="128" cy="84" r="12"/><path class="l r" d="M121 84l5 5 9-10"/></g>
+          <path class="l" d="M174 14l-13 70M150 84h22l6 26h-34z"/><path class="l t" d="M155 92l-2 14M161 92v14M167 92l2 14"/>
+          <path class="l" d="M14 104V84l14-12 14 12v20z"/><path class="l t" d="M24 104V92h8v12"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">IR França · crédito de imposto</strong>
+          <span class="descr">adiantamento do crédito (faxineira e guarda)</span>
+          <span class="so-leitor">abre no claude.ai, só você</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, só você" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só você</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+      <a class="tile lav-r" href="https://claude.ai/artifact/H3uSundBGS6sBpYhGbj1rN">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="fm" d="M36 40h34l8 10h74v58H36z"/>
+            <rect class="fp" x="50" y="28" width="62" height="34"/>
+            <path class="fm" d="M30 60h128l-6 48H36z"/>
+            <rect class="fp" x="64" y="72" width="60" height="22" rx="3"/>
+            <path class="fc" d="M150 36a20 20 0 0 1 40 0z"/>
+          </g>
+          <path class="l" d="M36 60V40h34l8 10h74v10"/>
+          <path class="l" d="M50 50V28h62v22"/><path class="l t" d="M58 36h30M58 43h44"/>
+          <path class="l" d="M30 60h128l-6 48H36z"/>
+          <rect class="l t" x="64" y="72" width="60" height="22" rx="3"/><text x="94" y="89" style="font-size:15px">2778</text>
+          <path class="l" d="M150 36a20 20 0 0 1 40 0z"/><path class="l t" d="M150 36q5-6 10 0 5-6 10 0 5-6 10 0 5-6 10 0"/>
+          <path class="l" d="M170 16v-4M170 36v18a5 5 0 0 0 10 0"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">PEA, <span class="nb">assurance-vie</span> e <span class="nb">2778-DIV</span></strong>
+          <span class="descr">lado fiscal do PEA e formulário 2778-DIV</span>
+          <span class="so-leitor">abre no claude.ai, só você</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, só você" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só você</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cap cap-3" id="moradia" style="--span:6;--n:3" aria-labelledby="t-moradia">
+    <div class="cap-t"><span class="num" aria-hidden="true">4</span><h2 id="t-moradia">Moradia</h2><span class="qt">3 apps</span></div>
+    <div class="tiles">
+
+      <a class="tile largo lav-c" href="https://claude.ai/artifact/4VJdAxRQPDePnNQLiMRVKb">
+        <span class="arte"><svg class="des v-cel" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <rect class="fp" x="88" y="18" width="164" height="84"/>
+            <rect class="fm" x="96" y="26" width="32" height="26" rx="3"/>
+            <rect class="ff" x="160" y="80" width="32" height="14" rx="5"/>
+            <circle class="fv" cx="226" cy="42" r="11"/>
+            <circle class="ff" cx="44" cy="66" r="20"/>
+            <path class="fv" d="M284 102V52l40 50z"/>
+          </g>
+          <rect class="l g" x="88" y="18" width="164" height="84"/>
+          <path class="l" d="M150 18v42M150 76v26M88 62h38M140 62h10M200 18v28M200 62v40"/>
+          <path class="l t" d="M126 62a14 14 0 0 1 14 14M200 46a16 16 0 0 0 16 16"/>
+          <rect class="l t" x="96" y="26" width="32" height="26" rx="3"/><path class="l t" d="M96 34h32"/>
+          <rect class="l t" x="160" y="80" width="32" height="14" rx="5"/>
+          <circle class="l t" cx="226" cy="42" r="11"/>
+          <path class="l t" d="M210 74h32v20h-32zM88 114h164M88 109v10M252 109v10"/>
+          <circle class="l" cx="44" cy="66" r="20"/><circle class="l t" cx="44" cy="66" r="7"/><path class="l" d="M44 86h28v-7"/>
+          <path class="l" d="M284 102V52l40 50z"/><path class="l t" d="M294 94V76l14 18z"/>
+        </svg><svg class="des v-pc" viewBox="80 10 180 112" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <rect class="fp" x="88" y="18" width="164" height="84"/>
+            <rect class="fm" x="96" y="26" width="32" height="26" rx="3"/>
+            <rect class="ff" x="160" y="80" width="32" height="14" rx="5"/>
+            <circle class="fv" cx="226" cy="42" r="11"/>
+            <circle class="ff" cx="44" cy="66" r="20"/>
+            <path class="fv" d="M284 102V52l40 50z"/>
+          </g>
+          <rect class="l g" x="88" y="18" width="164" height="84"/>
+          <path class="l" d="M150 18v42M150 76v26M88 62h38M140 62h10M200 18v28M200 62v40"/>
+          <path class="l t" d="M126 62a14 14 0 0 1 14 14M200 46a16 16 0 0 0 16 16"/>
+          <rect class="l t" x="96" y="26" width="32" height="26" rx="3"/><path class="l t" d="M96 34h32"/>
+          <rect class="l t" x="160" y="80" width="32" height="14" rx="5"/>
+          <circle class="l t" cx="226" cy="42" r="11"/>
+          <path class="l t" d="M210 74h32v20h-32zM88 114h164M88 109v10M252 109v10"/>
+          <circle class="l" cx="44" cy="66" r="20"/><circle class="l t" cx="44" cy="66" r="7"/><path class="l" d="M44 86h28v-7"/>
+          <path class="l" d="M284 102V52l40 50z"/><path class="l t" d="M294 94V76l14 18z"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Apartamento Boulogne</strong>
+          <span class="descr">planta em escala, medidas, móveis e compras</span>
+          <span class="so-leitor">abre no claude.ai, aberto a quem tem o link</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, aberto a quem tem o link" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>link aberto</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+      <a class="tile lav-m" href="https://claude.ai/artifact/AWRzzuK6KqS3YdNoFkovdq">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="fc" d="M78 12h44v14l12 16H66l12-16z"/>
+            <rect class="ff" x="26" y="26" width="11" height="13" rx="2"/><rect class="fc" x="42" y="26" width="11" height="13" rx="2"/>
+            <path class="fv" d="M164 39V28l2-4v-5h5v5l2 4v11z"/><rect class="ff" x="148" y="26" width="11" height="13" rx="2"/>
+            <rect class="fp" x="22" y="78" width="156" height="8" rx="2"/>
+            <rect class="fv" x="26" y="86" width="148" height="28"/>
+            <rect class="fp" x="84" y="91" width="32" height="18" rx="2"/>
+            <rect class="ff" x="84" y="62" width="32" height="16" rx="2"/>
+            <path class="fc" d="M138 66h28c0 7-6 12-14 12s-14-5-14-12z"/>
+            <path class="fp" d="M36 78l3-18h12l3 18z"/>
+          </g>
+          <path class="l" d="M78 12h44v14l12 16H66l12-16zM78 26h44"/>
+          <path class="l" d="M20 40h38M142 40h38"/>
+          <rect class="l t" x="26" y="26" width="11" height="13" rx="2"/><rect class="l t" x="42" y="26" width="11" height="13" rx="2"/>
+          <path class="l t" d="M164 39V28l2-4v-5h5v5l2 4v11z"/><rect class="l t" x="148" y="26" width="11" height="13" rx="2"/>
+          <rect class="l" x="22" y="78" width="156" height="8" rx="2"/><path class="l" d="M26 86v28h148V86M76 86v28M124 86v28"/>
+          <rect class="l t" x="84" y="91" width="32" height="18" rx="2"/><path class="l t" d="M48 98h8M144 98h8"/>
+          <rect class="l" x="84" y="62" width="32" height="16" rx="2"/><path class="l" d="M84 67h-6M116 67h6M96 62v-3h8v3"/>
+          <path class="l t" d="M94 54c-3-4 3-5 0-9M106 54c-3-4 3-5 0-9"/>
+          <path class="l" d="M138 66h28c0 7-6 12-14 12s-14-5-14-12z"/><path class="l t" d="M146 66a5 5 0 0 1 10 0M154 66a4 4 0 0 1 8 0"/>
+          <path class="l" d="M36 78l3-18h12l3 18zM41 60l2-8h4l2 8"/><path class="l t" d="M54 66h4v7h-3"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Cozinha Boulogne</strong>
+          <span class="descr">prancha da cozinha (versão mais nova, v13)</span>
+          <span class="so-leitor">abre no claude.ai, só você</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, só você" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só você</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+      <a class="tile lav-v" href="https://claude.ai/artifact/2cUjrtUKLXPWLZ3a5MLw2R">
+        <span class="selo">decisão aberta</span>
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(13 20) scale(.87)">
+          <g transform="translate(3 3)">
+            <rect class="fm" x="28" y="64" width="44" height="42"/>
+            <path class="ff" d="M22 66l28-24 28 24z"/>
+            <rect class="fp" x="44" y="84" width="12" height="22"/>
+            <rect class="fc" x="126" y="34" width="46" height="72"/>
+            <path class="fp" d="M122 34h54l-6-12h-42z"/>
+            <rect class="ff" x="143" y="90" width="12" height="16"/>
+            <circle class="fm" cx="100" cy="56" r="9"/>
+          </g>
+          <rect class="l" x="28" y="64" width="44" height="42"/><path class="l" d="M22 66l28-24 28 24z"/>
+          <rect class="l t" x="44" y="84" width="12" height="22"/>
+          <rect class="l" x="126" y="34" width="46" height="72"/><path class="l" d="M122 34h54l-6-12h-42z"/>
+          <path class="l t" d="M134 44h10v10h-10zM154 44h10v10h-10zM134 62h10v10h-10zM154 62h10v10h-10z"/>
+          <rect class="l t" x="143" y="90" width="12" height="16"/>
+          <circle class="l" cx="100" cy="56" r="9"/><circle class="l t" cx="100" cy="56" r="3"/><path class="l" d="M100 65v26M100 80h8M100 88h6"/>
+          <path class="l r" d="M86 112h28M88 108l-5 4 5 4M112 108l5 4-5 4"/>
+          <path class="l" d="M12 106h66M120 106h68"/>
+        </g></svg></span>
+        <span class="etq">
+          <strong class="nome">Moradia 2027</strong>
+          <span class="descr">aluguel × compra para 2027</span>
+          <span class="so-leitor">abre no claude.ai, você e um convidado</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, você e um convidado" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>você + 1</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cap cap-1 cap-larga" id="viagens" style="--span:5;--n:1" aria-labelledby="t-viagens">
+    <div class="cap-t"><span class="num" aria-hidden="true">5</span><h2 id="t-viagens">Viagens</h2><span class="qt">1 app</span></div>
+    <div class="tiles">
+
+      <a class="tile largo lav-c" href="https://tsferraro.github.io/viagem/">
+        <span class="arte"><svg class="des" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="fp" d="M78 38l14-6 14 6 14-6v62l-14 6-14-6-14 6z"/>
+            <rect class="ff" x="132" y="44" width="80" height="60" rx="9"/>
+            <circle class="fm" cx="160" cy="66" r="9"/>
+            <rect class="fp" x="174" y="80" width="26" height="14" rx="2" transform="rotate(-8 187 87)"/>
+            <circle class="fm" cx="244" cy="42" r="13"/>
+            <path class="fv" d="M224 100q11-26 23-9 9-17 19 9z"/>
+            <rect class="fm" x="22" y="56" width="42" height="28" rx="4" transform="rotate(-10 43 70)"/>
+            <path class="fp" d="M284 40l34-14-12 30-7-11z"/>
+          </g>
+          <path class="l" d="M78 38l14-6 14 6 14-6v62l-14 6-14-6-14 6z"/><path class="l t" d="M92 32v62M106 38v62"/>
+          <path class="l r tr" d="M84 86c7-12 12 2 19-10s4-16 9-22"/>
+          <path class="l r" d="M114 52c-4-5-6-8-6-10.500a6 6 0 0 1 12 0c0 2.500-2 5.500-6 10.500z"/>
+          <rect class="l" x="132" y="44" width="80" height="60" rx="9"/><path class="l" d="M156 44V34a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v10"/>
+          <path class="l t" d="M146 44v60M198 44v60"/>
+          <circle class="l t" cx="160" cy="66" r="9"/>
+          <rect class="l t" x="174" y="80" width="26" height="14" rx="2" transform="rotate(-8 187 87)"/>
+          <circle class="l" cx="148" cy="109" r="4"/><circle class="l" cx="196" cy="109" r="4"/>
+          <circle class="l" cx="244" cy="42" r="13"/><path class="l t" d="M244 20v4M262 26l-3 3M226 26l3 3M266 42h-4M226 42h-4"/>
+          <path class="l" d="M224 100q11-26 23-9 9-17 19 9"/><path class="l t" d="M222 108q5.500-5 11 0t11 0 11 0 11 0"/>
+          <g transform="rotate(-10 43 70)"><rect class="l" x="22" y="56" width="42" height="28" rx="4"/><path class="l t tr" d="M50 56v28"/><path class="l t" d="M28 64h14M28 71h10"/></g>
+          <path class="l" d="M284 40l34-14-12 30-7-11zM299 45l19-19"/><path class="l t tr" d="M270 76q12-6 20-22"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Roteiros de viagem</strong>
+          <span class="descr">índice dos roteiros da família, uma página por viagem</span>
+          <span class="so-leitor">abre num site, com a senha da viagem</span>
+          <span class="pe"><span class="onde" title="abre num site, com a senha da viagem" aria-hidden="true"><svg class="ic"><use href="#i-site"/></svg><span>com senha</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="cap cap-1 cap-larga" id="acompanhar" style="--span:5;--n:1" aria-labelledby="t-acompanhar">
+    <div class="cap-t"><span class="num" aria-hidden="true">6</span><h2 id="t-acompanhar">Acompanhar</h2><span class="qt">1 app</span></div>
+    <div class="tiles">
+
+      <a class="tile largo lav-r" href="https://claude.ai/artifact/WSH6cBQmf8SBoribtZCRqw">
+        <span class="arte"><svg class="des" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <rect class="fm" x="134" y="20" width="72" height="92" rx="6"/>
+            <rect class="fp" x="142" y="30" width="56" height="74" rx="2"/>
+            <rect class="fc" x="156" y="14" width="28" height="13" rx="4"/>
+            <rect class="fc" x="80" y="94" width="44" height="12" rx="2"/><rect class="fm" x="84" y="82" width="40" height="12" rx="2"/><rect class="fv" x="78" y="70" width="44" height="12" rx="2"/>
+            <path class="fp" d="M224 74h30v16a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z"/>
+            <path class="fc" d="M30 70h28l-3 36H33z"/>
+          </g>
+          <rect class="l" x="134" y="20" width="72" height="92" rx="6"/><rect class="l t" x="142" y="30" width="56" height="74" rx="2"/>
+          <rect class="l" x="156" y="14" width="28" height="13" rx="4"/>
+          <path class="l" d="M148 45l3 3.500 6-7.500M148 60l3 3.500 6-7.500"/><path class="l t" d="M163 46h28M163 61h22M163 76h28M163 91h18"/>
+          <rect class="l t" x="148" y="72" width="8" height="8"/><rect class="l t" x="148" y="87" width="8" height="8"/>
+          <rect class="l" x="80" y="94" width="44" height="12" rx="2"/><rect class="l" x="84" y="82" width="40" height="12" rx="2"/><rect class="l" x="78" y="70" width="44" height="12" rx="2"/>
+          <path class="l t" d="M88 94v12M92 82v12M86 70v12"/>
+          <path class="l" d="M224 74h30v16a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12zM254 79h4a6 6 0 0 1 0 12h-4M216 108h46"/>
+          <path class="l t" d="M233 66c-3-4 3-6 0-10M245 66c-3-4 3-6 0-10"/>
+          <path class="l" d="M30 70h28l-3 36H33z"/><path class="l" d="M38 70l-4-26M46 70V40M52 70l6-24"/>
+          <path class="l t" d="M278 56q6-6 12 0t12 0 12 0M278 72q6-6 12 0t12 0 12 0M278 88q6-6 12 0t12 0 12 0"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Compilado do Pessoal</strong>
+          <span class="descr">o que as ondas do Pessoal entregaram e o que espera o Tobia</span>
+          <span class="so-leitor">abre no claude.ai, só você</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, só você" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só você</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>12 apps · <span class="so-leitor">lista de </span>25/12/2026</span>
+  <a href="#topo">Início</a>
+  <button class="sair" id="porta-sair" type="button">Sair</button>
+</footer>
+</div>
+<script>
+/* Tema: segue o do aparelho; o botão só alterna nesta visita (não grava), e acompanha se alguém trocar o data-theme do <html>. */
+(function () {
+  var raiz = document.documentElement, bt = document.getElementById('tema');
+  function doSistema() { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  function atual() { return raiz.getAttribute('data-theme') || doSistema(); }
+  function pinta() {
+    var escuro = atual() === 'dark';
+    bt.setAttribute('aria-pressed', String(escuro));
+    bt.querySelector('span').textContent = escuro ? 'Tema claro' : 'Tema escuro';
+  }
+  bt.addEventListener('click', function () { raiz.setAttribute('data-theme', atual() === 'dark' ? 'light' : 'dark'); pinta(); });
+  if (window.MutationObserver) new MutationObserver(pinta).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', pinta); }
+  pinta();
+})();
+/* Abrir o link já com #capitulo: rolar até ele ao carregar (de novo quando as fontes chegam) e a cada troca de âncora. */
+(function () {
+  function vai() {
+    var id = location.hash.slice(1); if (!id) return;
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var alvo = document.getElementById(id); if (alvo) alvo.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', vai);
+  if (location.hash) {
+    vai();
+    window.addEventListener('load', vai);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(vai);
+  }
+})();
+/* Service worker da casca (sw.js): só em https (em file:// e em http local não registra). */
+(function () {
+  if (location.protocol !== 'https:' || !('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {}); });
+})();
+</script>
+</body>
+</html>
