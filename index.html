@@ -484,7 +484,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
         </svg></span>
         <span class="etq">
           <strong class="nome">Cardápio da família</strong>
-          <span class="descr">cardápio da semana, estoque e lista de compras</span>
+          <span class="descr">cardápio, estoque e compras</span>
           <span class="so-leitor">abre num site, entra com a conta Google</span>
           <span class="pe"><span class="onde" title="abre num site, entra com a conta Google" aria-hidden="true"><svg class="ic"><use href="#i-site"/></svg><span>com Google</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
         </span>
@@ -536,7 +536,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
         </svg></span>
         <span class="etq">
           <strong class="nome">Carteira de investimentos</strong>
-          <span class="descr">posição, proventos e rentabilidade da carteira</span>
+          <span class="descr">posição, proventos e rentabilidade</span>
           <span class="so-leitor">abre na planilha Google, na conta pessoal do Tobia</span>
           <span class="pe"><span class="onde" title="abre na planilha Google, na conta pessoal do Tobia" aria-hidden="true"><svg class="ic"><use href="#i-planilha"/></svg><span>do Tobia</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
         </span>
@@ -556,7 +556,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
         </svg></span>
         <span class="etq">
           <strong class="nome">Investimentos 2026</strong>
-          <span class="descr">avaliação dos investimentos do ano e reunião do banco</span>
+          <span class="descr">avaliação do ano e reunião do banco</span>
           <span class="so-leitor">abre no claude.ai, só na conta do Tobia</span>
           <span class="pe"><span class="onde" title="abre no claude.ai, só na conta do Tobia" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só Tobia</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
         </span>
@@ -588,7 +588,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
         </svg></span>
         <span class="etq">
           <strong class="nome">IR França · crédito de imposto</strong>
-          <span class="descr">adiantamento do crédito (faxineira e guarda)</span>
+          <span class="descr">adiantamento: faxineira e guarda</span>
           <span class="so-leitor">abre no claude.ai, só na conta do Tobia</span>
           <span class="pe"><span class="onde" title="abre no claude.ai, só na conta do Tobia" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só Tobia</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
         </span>
@@ -697,7 +697,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
         </svg></span>
         <span class="etq">
           <strong class="nome">Cozinha Boulogne</strong>
-          <span class="descr">prancha da cozinha (versão mais nova, v13)</span>
+          <span class="descr">prancha da cozinha (v13)</span>
           <span class="so-leitor">abre no claude.ai, só na conta do Tobia</span>
           <span class="pe"><span class="onde" title="abre no claude.ai, só na conta do Tobia" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só Tobia</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
         </span>
@@ -802,7 +802,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
         </svg></span>
         <span class="etq">
           <strong class="nome">Sua revisão (todas as frentes)</strong>
-          <span class="descr">a página única de revisão, com uma aba por frente; a aba Pessoal é o compilado do Pessoal</span>
+          <span class="descr">uma aba por frente; o compilado fica na aba Pessoal</span>
           <span class="so-leitor">abre no claude.ai, só na conta do Tobia</span>
           <span class="pe"><span class="onde" title="abre no claude.ai, só na conta do Tobia" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>só Tobia</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
         </span>
@@ -813,7 +813,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
 </main>
 
 <footer class="rodape">
-  <span>12 apps · <span class="so-leitor">lista de </span>25/12/2026</span>
+  <span>12 apps · <span class="so-leitor" id="dia-rotulo">lista de </span><time id="dia">25/12/2026</time></span>
   <a href="#topo">Início</a>
   <button class="sair" id="porta-sair" type="button">Sair</button>
 </footer>
@@ -847,6 +847,18 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
     window.addEventListener('load', vai);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(vai);
   }
+})();
+/* Data do dia no rodapé (sem JavaScript fica a data da lista); refaz quando o app volta à tela. */
+(function () {
+  var dia = document.getElementById('dia'), rotulo = document.getElementById('dia-rotulo');
+  function poe() {
+    var d = new Date(), dd = ('0' + d.getDate()).slice(-2), mm = ('0' + (d.getMonth() + 1)).slice(-2), aaaa = d.getFullYear();
+    dia.textContent = dd + '/' + mm + '/' + aaaa;
+    dia.setAttribute('datetime', aaaa + '-' + mm + '-' + dd);
+    rotulo.textContent = 'hoje, ';
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) poe(); });
+  poe();
 })();
 /* Service worker da casca (sw.js): só em https (em file:// e em http local não registra). */
 (function () {
