@@ -124,16 +124,16 @@ a { color: inherit; }
 .disco { position: absolute; right: -80px; top: 26px; width: 238px; height: 238px; border-radius: 50%; background: var(--disco); overflow: hidden; box-shadow: 0 0 0 7px var(--campo), 0 0 0 9.5px var(--palavra); }
 .fala { position: relative; margin-top: 16px; }
 .fala h1 { margin: 0; font: 700 27px/1.12 var(--titulo); letter-spacing: -.01em; text-wrap: balance; }
-.fala p { margin: 6px 0 0; font-size: 17px; font-weight: 500; }
+.fala p { margin: 6px 0 0; font-size: 18px; font-weight: 500; }
 .botao { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; min-height: 64px; padding: 10px 18px 10px 20px; border-radius: 14px; background: var(--botao); color: var(--botao-tx); text-decoration: none; }
 .botao b { display: block; font: 700 18px/1.2 var(--titulo); }
-.botao small { display: block; font-size: 14px; opacity: .92; }
+.botao small { display: block; font-size: 16px; opacity: .92; }
 .botao .ic { width: 24px; height: 24px; }
 .sumario { margin-top: 20px; padding-top: 10px; border-top: 2px solid var(--campo-tx); }
-.sumario p { margin: 0 0 2px; font: 700 15px/1.3 var(--titulo); }
+.sumario p { margin: 0 0 2px; font: 700 16px/1.3 var(--titulo); }
 .sumario ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-.sumario a { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; font-size: 15px; line-height: 1.2; text-decoration: none; }
-.sumario a i, .cap-t .num { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1.5px solid currentColor; border-radius: 50% 46% 52% 48%; font: 700 14px/1 var(--titulo); }
+.sumario a { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; }
+.sumario a i, .cap-t .num { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1.5px solid currentColor; border-radius: 50% 46% 52% 48%; font: 700 16px/1 var(--titulo); }
 .sumario a span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 
 /* ---------- páginas: capítulos e tiles ---------- */
@@ -141,7 +141,7 @@ a { color: inherit; }
 .cap-t { display: flex; align-items: center; gap: 10px; margin: 0 4px 12px; }
 .cap-t .num { width: 32px; height: 32px; font-size: 16px; background: var(--papel); }
 .cap-t h2 { margin: 0; font: 700 22px/1.15 var(--titulo); text-decoration: underline wavy var(--framboesa); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.cap-t .qt { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--tinta-2); background: var(--papel); white-space: nowrap; }
+.cap-t .qt { margin-left: auto; font-size: 16px; font-weight: 500; color: var(--tinta-2); background: var(--papel); white-space: nowrap; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
 .tile { position: relative; display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: var(--tinta); -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
 .tile.largo { grid-column: 1 / -1; }
@@ -151,16 +151,16 @@ a { color: inherit; }
 .lav-m .arte { background: var(--lav-m); } .lav-r .arte { background: var(--lav-r); }
 .lav-c .arte { background: var(--lav-c); } .lav-v .arte { background: var(--lav-v); }
 .etq { position: relative; flex: 1; display: flex; flex-direction: column; gap: 4px; margin: -14px 4px 0; padding: 11px 10px 9px 12px; background: var(--folha); border: 1.5px solid var(--tinta); border-radius: 12px 14px 13px 15px; box-shadow: var(--sombra); transition: transform .16s ease; }
-.nome { font: 700 16px/1.2 var(--titulo); overflow-wrap: break-word; }
+.nome { font: 700 17px/1.2 var(--titulo); overflow-wrap: break-word; }
 .nb { white-space: nowrap; }
-.descr { font-size: 13.5px; line-height: 1.32; color: var(--tinta-2); }
+.descr { font-size: 16px; line-height: 1.3; color: var(--tinta-2); }
 .pe { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 6px; }
 /* «onde abre»: sempre 1 linha. O tipo (site · claude.ai · planilha) é o ícone; o texto é só quem entra.
    A frase inteira («abre no claude.ai, só você») vai no title e no texto para leitor de tela (gerar.py). */
-.onde { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; line-height: 1.25; font-weight: 500; color: var(--tinta); }
+.onde { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-size: 16px; line-height: 1.25; font-weight: 500; color: var(--tinta); }
 .onde .ic { width: 16px; height: 16px; color: var(--tinta-2); }
 .seta { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--botao); color: var(--botao-tx); transition: transform .16s ease; }
-.selo { position: absolute; left: 8px; top: 8px; z-index: 1; padding: 3px 9px 4px; background: var(--folha); border: 1.5px solid var(--framboesa); color: var(--framboesa); border-radius: 999px; font: 700 13px/1.2 var(--titulo); transform: rotate(-3deg); }
+.selo { position: absolute; left: 8px; top: 8px; z-index: 1; padding: 3px 9px 4px; background: var(--folha); border: 1.5px solid var(--framboesa); color: var(--framboesa); border-radius: 999px; font: 700 16px/1.2 var(--titulo); transform: rotate(-3deg); }
 @media (hover: hover) {
   .tile:hover .etq { transform: translateY(-3px); }
   .tile:hover .seta { transform: translateX(3px); }
@@ -169,7 +169,7 @@ a { color: inherit; }
 }
 
 /* rodapé: 1 linha até 320 px (quantos apps · data da lista · Início · Sair) */
-.rodape { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 16px; padding: 10px 20px 22px; border-top: 1.5px solid var(--tinta); font-size: 14px; color: var(--tinta-2); white-space: nowrap; }
+.rodape { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 16px; padding: 10px 20px 22px; border-top: 1.5px solid var(--tinta); font-size: 16px; color: var(--tinta-2); white-space: nowrap; }
 .rodape > span { margin-right: auto; min-width: 0; overflow: hidden; }
 .rodape a, .rodape button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--tinta); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; }
 
@@ -183,14 +183,14 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
 .porta-disco { display: grid; place-items: center; width: 128px; height: 128px; border-radius: 50%; background: var(--disco); box-shadow: 0 0 0 6px var(--campo), 0 0 0 8.5px var(--palavra); }
 .porta-disco svg { width: 84px; height: 84px; }
 .porteiro h1 { margin: 10px 0 0; font: 800 40px/1.05 var(--titulo); letter-spacing: -.01em; }
-.porta-frase { margin: 0; max-width: 30ch; font-size: 17px; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.porta-frase { margin: 0; max-width: 30ch; font-size: 18px; font-weight: 500; line-height: 1.4; text-wrap: balance; }
 .porta-caixa { display: grid; place-items: center; width: 100%; max-width: 320px; min-height: 48px; margin-top: 8px; }
 .porta-google { display: grid; place-items: center; min-height: 48px; }
 .porta-google iframe { color-scheme: light; }   /* no tema escuro o quadro do Google ganhava fundo branco em volta da pílula (visto no ar, 25/12) */
 .porta-nosso, .porta-acao { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer; }
 .porta-nosso { min-width: 240px; background: #131314; color: #FFFFFF; font: 500 16px/1.2 var(--texto); }
 .porta-acao { background: var(--botao); color: var(--botao-tx); font: 700 17px/1.2 var(--titulo); }
-.porta-aviso { margin: 0; min-height: 24px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.porta-aviso { margin: 0; min-height: 24px; font-size: 18px; font-weight: 700; line-height: 1.4; }
 
 /* ---------- celular: mesma forma, mais justa (meta ≤ ~2 900 px a 375; a frase «para quê» sai inteira, até 3 linhas) ---------- */
 @media (max-width: 719px) {
@@ -199,7 +199,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
   .disco { width: 200px; height: 200px; right: -70px; top: 18px; }
   .fala { margin-top: 12px; }
   .fala h1 { font-size: 25px; }
-  .fala p { margin-top: 4px; font-size: 16px; }
+  .fala p { margin-top: 4px; font-size: 18px; }
   .botao { margin-top: 12px; min-height: 58px; padding: 8px 16px 8px 18px; }
   .sumario { margin-top: 14px; padding-top: 6px; }
   .paginas { gap: 18px; padding: 14px 14px 22px; }
@@ -209,8 +209,8 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
   .arte { aspect-ratio: 2 / 1; padding-bottom: 12px; }
   .tile.largo .arte { aspect-ratio: 340 / 104; }
   .etq { gap: 3px; margin: -12px 3px 0; padding: 9px 8px 8px 10px; }
-  .nome { font-size: 15.5px; line-height: 1.18; }
-  .descr { font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .nome { font-size: 17px; line-height: 1.18; }
+  .descr { font-size: 16px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
   .pe { padding-top: 4px; align-items: center; }
   .seta { width: 32px; height: 32px; }
   /* tile estreito: «onde abre» numa linha só, ícone menor e mais justo */
@@ -221,13 +221,22 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
   .tile:not(.largo) .onde .ic { width: 14px; height: 14px; }
   .seta .ic { width: 16px; height: 16px; }
   .selo { left: 6px; top: 6px; }
-  .rodape { gap: 0 12px; padding: 4px 18px 14px; font-size: 13px; }
+  .rodape { gap: 0 12px; padding: 4px 18px 14px; font-size: 16px; }
   .porteiro { padding: 24px 18px 30px; }
   .porteiro h1 { font-size: 36px; }
 }
 /* abaixo de 340 px (iPhone SE de 1ª geração) a frase «para quê» pode ir a 4 linhas, para não cortar */
 @media (max-width: 339.98px) {
-  .descr { -webkit-line-clamp: 4; line-clamp: 4; }
+  .descr { -webkit-line-clamp: 5; line-clamp: 5; }
+}
+/* abaixo de 360 px, com letra de 16 px (26/12): o «onde abre» do tile estreito só cabe em 1 linha tirando folga, não letra */
+@media (max-width: 359.98px) {
+  .paginas { padding-left: 10px; padding-right: 10px; }
+  .tiles { column-gap: 8px; }
+  .tile:not(.largo) .etq { margin-left: 1px; margin-right: 1px; padding-left: 7px; padding-right: 4px; }
+  .tile:not(.largo) .seta { width: 24px; height: 24px; }
+  .tile:not(.largo) .onde { gap: 3px; letter-spacing: -.02em; }
+  .tile:not(.largo) .onde .ic { width: 13px; height: 13px; }
 }
 
 /* ---------- tablet e computador ---------- */
@@ -256,6 +265,12 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
   .des.v-pc { display: block; }
   .pe, .onde { gap: 4px; }   /* «com Google» cabe em 1 linha a 960 px (M7: faltava 1 px) */
 }
+/* 960–1199 px: 5 tiles por linha com letra de 16 px (26/12); o «onde abre» cabe em 1 linha com menos folga no cartão */
+@media (min-width: 960px) and (max-width: 1199.98px) {
+  .tile .etq { margin-left: 2px; margin-right: 2px; padding-left: 9px; padding-right: 7px; }
+  .tile .seta { width: 30px; height: 30px; }
+  .onde .ic { width: 14px; height: 14px; }
+}
 @media (min-width: 1100px) {
   .paginas { padding-left: 32px; padding-right: 32px; }
   .cartaz-in { display: grid; grid-template-columns: auto minmax(300px, 380px) 1fr; column-gap: 52px; align-items: center; max-width: 1244px; min-height: 600px; margin: 0 auto; padding: 34px 32px 26px; }
@@ -268,8 +283,8 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
   .sumario p { margin: 0; }
   .sumario ol { display: flex; flex-wrap: wrap; gap: 0 20px; }
   .nome { font-size: 18px; }
-  .descr { font-size: 14.5px; }
-  .onde { font-size: 14px; }
+  .descr { font-size: 16px; }
+  .onde { font-size: 16px; }
   .etq { margin: -16px 8px 0; padding: 13px 12px 11px 14px; }
   .arte { padding-bottom: 16px; }
 }
@@ -322,7 +337,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
     <h1 id="porta-titulo">Portal Pessoal</h1>
     <p class="porta-frase">Entre com a sua conta Google. Só a família entra.</p>
     <div class="porta-caixa" id="porta-caixa">
-      <div class="porta-google" id="porta-google" hidden></div>
+      <div class="porta-google" id="porta-google" data-letra-isenta="botão oficial do Google (renderButton): a letra de 14 px é desenhada pelo Google e não se configura" hidden></div>
       <button class="porta-nosso" id="porta-nosso" type="button">Entrar com o Google</button>
     </div>
     <p class="porta-aviso" id="porta-aviso" role="status" aria-live="polite"></p>
@@ -591,7 +606,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
           <path class="l" d="M36 60V40h34l8 10h74v10"/>
           <path class="l" d="M50 50V28h62v22"/><path class="l t" d="M58 36h30M58 43h44"/>
           <path class="l" d="M30 60h128l-6 48H36z"/>
-          <rect class="l t" x="64" y="72" width="60" height="22" rx="3"/><text x="94" y="89" style="font-size:15px">2778</text>
+          <rect class="l t" x="64" y="72" width="60" height="22" rx="3"/><text x="94" y="89" style="font-size:19px">2778</text>
           <path class="l" d="M150 36a20 20 0 0 1 40 0z"/><path class="l t" d="M150 36q5-6 10 0 5-6 10 0 5-6 10 0 5-6 10 0"/>
           <path class="l" d="M170 16v-4M170 36v18a5 5 0 0 0 10 0"/>
         </svg></span>
