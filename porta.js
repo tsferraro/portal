@@ -2,7 +2,7 @@
    ES5, sem dependência, sem eval. Carregado no <head>, logo depois do config.js, para decidir ANTES do 1º desenho se a página
    abre o Portal ou o Porteiro (atributo data-porta no <html>; o CSS esconde um ou outro).
 
-   Contrato com o servidor (o árbitro da Economia, ação quem_sou, que não abre planilha):
+   Contrato com o servidor (a porta é configurável no config.js: Economia hoje, Porta Pessoal depois da troca; ação quem_sou, que não abre planilha):
      POST PORTA_URL · Content-Type text/plain;charset=utf-8 (o único cabeçalho: outro dispara um preflight que o /exec não responde)
      corpo {"token": <crachá do Google>, "acao": "quem_sou", "dados": {}}
      resposta {"ok":true,"email":…,"origem":…} ou {"ok":false,"motivo":…}; resposta que não é JSON = passageiro.

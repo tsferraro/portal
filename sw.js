@@ -4,7 +4,7 @@
    NUNCA passa por aqui: POST (o pedido ao servidor), o login do Google (accounts.google.com), o /exec do Apps Script
    (script.google.com, googleusercontent.com) nem outro endereço de fora. Trocar a casca = subir a VERSAO. */
 'use strict';
-var VERSAO = 'portal-dd2ce6b1efe6';
+var VERSAO = 'portal-1104a986e5e2';
 var FONTES = 'portal-fontes-v1';
 var CASCA = ['./', 'index.html', 'config.js', 'porta.js', 'manifest.webmanifest', 'marca.svg',
   'icone-192.png', 'icone-512.png', 'icone-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'];

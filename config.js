@@ -5,5 +5,5 @@
    Mesmo cliente e mesma origem (https://tsferraro.github.io) da Economia Doméstica. */
 window.PORTAL_CONFIG = {
   CLIENT_ID: '29508449638-7a4jkrvmn3ddira5t6ltin0oq6c77r74.apps.googleusercontent.com',
-  PORTA_URL: 'https://script.google.com/macros/s/AKfycbz2_UcEUkRH_0aMP3VIT0cihKiAhtwuY2cGuiF1fmwohIe3nTVQX4ZSLssPNUX2QGYr/exec'
+  PORTA_URL: 'https://script.google.com/macros/s/AKfycbwM-jttDgGbdpDVRqzyITSleuKahUss-aDpW_jvSV4JGwhhvKAovRIM1MdqWVkKtRz2/exec'
 };
