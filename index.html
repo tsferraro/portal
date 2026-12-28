@@ -263,6 +263,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
   .cap-larga .tile .arte { aspect-ratio: 340 / 125; }
   .des.v-cel { display: none; }
   .des.v-pc { display: block; }
+  .cap-1 .cap-t .qt { display: none; }   /* capítulo de 1 app em 2 colunas: a contagem não cabe ao lado do título (28/12) */
   .pe, .onde { gap: 4px; }   /* «com Google» cabe em 1 linha a 960 px (M7: faltava 1 px) */
 }
 /* 960–1199 px: 5 tiles por linha com letra de 16 px (26/12); o «onde abre» cabe em 1 linha com menos folga no cartão */
@@ -270,6 +271,8 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
   .tile .etq { margin-left: 2px; margin-right: 2px; padding-left: 9px; padding-right: 7px; }
   .tile .seta { width: 30px; height: 30px; }
   .onde .ic { width: 14px; height: 14px; }
+  .cap-1 .cap-t { gap: 6px; }
+  .cap-1 .cap-t h2 { font-size: 19px; }
 }
 @media (min-width: 1100px) {
   .paginas { padding-left: 32px; padding-right: 32px; }
@@ -393,7 +396,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
 
     <div class="fala">
       <h1>Tudo da casa, na palma da mão.</h1>
-      <p>12 apps da família, em 6 capítulos.</p>
+      <p>13 apps da família, em 6 capítulos.</p>
       <a class="botao" href="#capitulos">
         <span><b>Ver todos os apps</b><small>de Casa e dinheiro a Acompanhar</small></span>
         <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg>
@@ -416,7 +419,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
 </section>
 
 <main class="paginas" id="capitulos">
-  <section class="cap cap-3" id="casa" style="--span:6;--n:3" aria-labelledby="t-casa">
+  <section class="cap cap-3" id="casa" style="--span:10;--n:3" aria-labelledby="t-casa">
     <div class="cap-t"><span class="num" aria-hidden="true">1</span><h2 id="t-casa">Casa e dinheiro</h2><span class="qt">3 apps</span></div>
     <div class="tiles">
 
@@ -514,12 +517,26 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
     </div>
   </section>
 
-  <section class="cap cap-2" id="investimentos" style="--span:4;--n:2" aria-labelledby="t-investimentos">
-    <div class="cap-t"><span class="num" aria-hidden="true">2</span><h2 id="t-investimentos">Investimentos</h2><span class="qt">2 apps</span></div>
+  <section class="cap cap-3" id="investimentos" style="--span:6;--n:3" aria-labelledby="t-investimentos">
+    <div class="cap-t"><span class="num" aria-hidden="true">2</span><h2 id="t-investimentos">Investimentos</h2><span class="qt">3 apps</span></div>
     <div class="tiles">
 
-      <a class="tile lav-c" href="https://docs.google.com/spreadsheets/d/1Gt5L6Qcozmry-MdpdQDqR3UQSy3UgVt5nDkIiaDyfeA/edit">
-        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <a class="tile largo lav-c" href="https://docs.google.com/spreadsheets/d/1Gt5L6Qcozmry-MdpdQDqR3UQSy3UgVt5nDkIiaDyfeA/edit">
+        <span class="arte"><svg class="des v-cel" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="ff" d="M78 86h44l-6 26H84z"/><rect class="ff" x="74" y="78" width="52" height="9" rx="3"/>
+            <path class="fv" d="M100 62c-16 2-24-8-26-18 14-2 24 4 26 18zM100 52c14 2 24-6 28-18-14-2-26 4-28 18z"/>
+            <circle class="fm" cx="100" cy="26" r="12"/>
+            <ellipse class="fm" cx="42" cy="104" rx="15" ry="5"/><ellipse class="fm" cx="42" cy="96" rx="15" ry="5"/>
+          </g>
+          <path class="l" d="M78 87h44l-6 25H84z"/><rect class="l" x="74" y="78" width="52" height="9" rx="3"/>
+          <path class="l" d="M100 78V38"/>
+          <path class="l" d="M100 62c-16 2-24-8-26-18 14-2 24 4 26 18zM100 52c14 2 24-6 28-18-14-2-26 4-28 18z"/>
+          <circle class="l" cx="100" cy="26" r="12"/><path class="l t" d="M105 21a6.500 6.500 0 1 0 0 10M93 24h8M93 28h8"/>
+          <path class="l t" d="M138 62v44h46"/><path class="l r" d="M142 98l11-13 9 6 14-20"/><path class="l r" d="M168 70h9v9"/>
+          <ellipse class="l" cx="42" cy="96" rx="15" ry="5"/><path class="l" d="M27 96v8c0 2.800 6.700 5 15 5s15-2.200 15-5v-8"/>
+          <path class="l" d="M16 112h56M128 112h56"/>
+        </svg><svg class="des v-pc" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <g transform="translate(3 3)">
             <path class="ff" d="M78 86h44l-6 26H84z"/><rect class="ff" x="74" y="78" width="52" height="9" rx="3"/>
             <path class="fv" d="M100 62c-16 2-24-8-26-18 14-2 24 4 26 18zM100 52c14 2 24-6 28-18-14-2-26 4-28 18z"/>
@@ -539,6 +556,25 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
           <span class="descr">posição, proventos e rentabilidade</span>
           <span class="so-leitor">abre na planilha Google, na conta pessoal do Tobia</span>
           <span class="pe"><span class="onde" title="abre na planilha Google, na conta pessoal do Tobia" aria-hidden="true"><svg class="ic"><use href="#i-planilha"/></svg><span>do Tobia</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
+        </span>
+      </a>
+
+      <a class="tile lav-v" href="https://claude.ai/artifact/MGkkYibBDM4A4h1RH43J1r">
+        <span class="arte"><svg class="des" viewBox="0 0 200 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <rect class="fp" x="24" y="82" width="34" height="24"/><rect class="fc" x="58" y="66" width="34" height="40"/><rect class="fv" x="92" y="50" width="34" height="56"/>
+            <path class="ff" d="M148 26h34l-8 10 8 10h-34z"/>
+          </g>
+          <path class="l" d="M24 82h34v24H24zM58 66h34v40H58zM92 50h34v56H92z"/>
+          <path class="l" d="M148 24v82M148 26h34l-8 10 8 10h-34"/>
+          <path class="l t" d="M30 68l24-16 32-14 32-14M108 22l11 1-5 10"/>
+          <path class="l" d="M14 106h172"/>
+        </svg></span>
+        <span class="etq">
+          <strong class="nome">Nosso plano 2027</strong>
+          <span class="descr">custo de vida, carteira, imóvel e decisões do casal</span>
+          <span class="so-leitor">abre no claude.ai, conta do Tobia, com um convidado</span>
+          <span class="pe"><span class="onde" title="abre no claude.ai, conta do Tobia, com um convidado" aria-hidden="true"><svg class="ic"><use href="#i-pagina"/></svg><span>Tobia + 1</span></span><span class="seta" aria-hidden="true"><svg class="ic"><use href="#i-seta"/></svg></span></span>
         </span>
       </a>
 
@@ -735,12 +771,35 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
     </div>
   </section>
 
-  <section class="cap cap-1 cap-larga" id="viagens" style="--span:5;--n:1" aria-labelledby="t-viagens">
+  <section class="cap cap-1" id="viagens" style="--span:2;--n:1" aria-labelledby="t-viagens">
     <div class="cap-t"><span class="num" aria-hidden="true">5</span><h2 id="t-viagens">Viagens</h2><span class="qt">1 app</span></div>
     <div class="tiles">
 
       <a class="tile largo lav-c" href="https://tsferraro.github.io/viagem/">
-        <span class="arte"><svg class="des" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <span class="arte"><svg class="des v-cel" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <path class="fp" d="M78 38l14-6 14 6 14-6v62l-14 6-14-6-14 6z"/>
+            <rect class="ff" x="132" y="44" width="80" height="60" rx="9"/>
+            <circle class="fm" cx="160" cy="66" r="9"/>
+            <rect class="fp" x="174" y="80" width="26" height="14" rx="2" transform="rotate(-8 187 87)"/>
+            <circle class="fm" cx="244" cy="42" r="13"/>
+            <path class="fv" d="M224 100q11-26 23-9 9-17 19 9z"/>
+            <rect class="fm" x="22" y="56" width="42" height="28" rx="4" transform="rotate(-10 43 70)"/>
+            <path class="fp" d="M284 40l34-14-12 30-7-11z"/>
+          </g>
+          <path class="l" d="M78 38l14-6 14 6 14-6v62l-14 6-14-6-14 6z"/><path class="l t" d="M92 32v62M106 38v62"/>
+          <path class="l r tr" d="M84 86c7-12 12 2 19-10s4-16 9-22"/>
+          <path class="l r" d="M114 52c-4-5-6-8-6-10.500a6 6 0 0 1 12 0c0 2.500-2 5.500-6 10.500z"/>
+          <rect class="l" x="132" y="44" width="80" height="60" rx="9"/><path class="l" d="M156 44V34a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v10"/>
+          <path class="l t" d="M146 44v60M198 44v60"/>
+          <circle class="l t" cx="160" cy="66" r="9"/>
+          <rect class="l t" x="174" y="80" width="26" height="14" rx="2" transform="rotate(-8 187 87)"/>
+          <circle class="l" cx="148" cy="109" r="4"/><circle class="l" cx="196" cy="109" r="4"/>
+          <circle class="l" cx="244" cy="42" r="13"/><path class="l t" d="M244 20v4M262 26l-3 3M226 26l3 3M266 42h-4M226 42h-4"/>
+          <path class="l" d="M224 100q11-26 23-9 9-17 19 9"/><path class="l t" d="M222 108q5.500-5 11 0t11 0 11 0 11 0"/>
+          <g transform="rotate(-10 43 70)"><rect class="l" x="22" y="56" width="42" height="28" rx="4"/><path class="l t tr" d="M50 56v28"/><path class="l t" d="M28 64h14M28 71h10"/></g>
+          <path class="l" d="M284 40l34-14-12 30-7-11zM299 45l19-19"/><path class="l t tr" d="M270 76q12-6 20-22"/>
+        </svg><svg class="des v-pc" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <g transform="translate(3 3)">
             <path class="fp" d="M78 38l14-6 14 6 14-6v62l-14 6-14-6-14 6z"/>
             <rect class="ff" x="132" y="44" width="80" height="60" rx="9"/>
@@ -775,12 +834,31 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
     </div>
   </section>
 
-  <section class="cap cap-1 cap-larga" id="acompanhar" style="--span:5;--n:1" aria-labelledby="t-acompanhar">
+  <section class="cap cap-1" id="acompanhar" style="--span:2;--n:1" aria-labelledby="t-acompanhar">
     <div class="cap-t"><span class="num" aria-hidden="true">6</span><h2 id="t-acompanhar">Acompanhar</h2><span class="qt">1 app</span></div>
     <div class="tiles">
 
       <a class="tile largo lav-r" href="https://claude.ai/artifact/Ls7qwXURrzoxaipSQTWGo6">
-        <span class="arte"><svg class="des" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <span class="arte"><svg class="des v-cel" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g transform="translate(3 3)">
+            <rect class="fm" x="134" y="20" width="72" height="92" rx="6"/>
+            <rect class="fp" x="142" y="30" width="56" height="74" rx="2"/>
+            <rect class="fc" x="156" y="14" width="28" height="13" rx="4"/>
+            <rect class="fc" x="80" y="94" width="44" height="12" rx="2"/><rect class="fm" x="84" y="82" width="40" height="12" rx="2"/><rect class="fv" x="78" y="70" width="44" height="12" rx="2"/>
+            <path class="fp" d="M224 74h30v16a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z"/>
+            <path class="fc" d="M30 70h28l-3 36H33z"/>
+          </g>
+          <rect class="l" x="134" y="20" width="72" height="92" rx="6"/><rect class="l t" x="142" y="30" width="56" height="74" rx="2"/>
+          <rect class="l" x="156" y="14" width="28" height="13" rx="4"/>
+          <path class="l" d="M148 45l3 3.500 6-7.500M148 60l3 3.500 6-7.500"/><path class="l t" d="M163 46h28M163 61h22M163 76h28M163 91h18"/>
+          <rect class="l t" x="148" y="72" width="8" height="8"/><rect class="l t" x="148" y="87" width="8" height="8"/>
+          <rect class="l" x="80" y="94" width="44" height="12" rx="2"/><rect class="l" x="84" y="82" width="40" height="12" rx="2"/><rect class="l" x="78" y="70" width="44" height="12" rx="2"/>
+          <path class="l t" d="M88 94v12M92 82v12M86 70v12"/>
+          <path class="l" d="M224 74h30v16a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12zM254 79h4a6 6 0 0 1 0 12h-4M216 108h46"/>
+          <path class="l t" d="M233 66c-3-4 3-6 0-10M245 66c-3-4 3-6 0-10"/>
+          <path class="l" d="M30 70h28l-3 36H33z"/><path class="l" d="M38 70l-4-26M46 70V40M52 70l6-24"/>
+          <path class="l t" d="M278 56q6-6 12 0t12 0 12 0M278 72q6-6 12 0t12 0 12 0M278 88q6-6 12 0t12 0 12 0"/>
+        </svg><svg class="des v-pc" viewBox="0 0 340 125" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <g transform="translate(3 3)">
             <rect class="fm" x="134" y="20" width="72" height="92" rx="6"/>
             <rect class="fp" x="142" y="30" width="56" height="74" rx="2"/>
@@ -813,7 +891,7 @@ html[data-porta=fechada] .portal, html[data-porta=fechada] .pular { display: non
 </main>
 
 <footer class="rodape">
-  <span>12 apps · <span class="so-leitor" id="dia-rotulo">lista de </span><time id="dia">25/12/2026</time></span>
+  <span>13 apps · <span class="so-leitor" id="dia-rotulo">lista de </span><time id="dia">25/12/2026</time></span>
   <a href="#topo">Início</a>
   <button class="sair" id="porta-sair" type="button">Sair</button>
 </footer>
